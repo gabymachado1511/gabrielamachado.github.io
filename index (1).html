@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gabriela Machado · Power BI Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:   #0b1f4a;
+    --blue:   #1a3a7c;
+    --accent: #c8a96e;
+    --light:  #f5f2ec;
+    --white:  #ffffff;
+    --text:   #1e1e2e;
+    --muted:  #6b7280;
+    --card-bg:#ffffff;
+    --border: #e5e0d8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ───────────────────────────────── */
+  .hero {
+    background: var(--navy);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 24px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 80%, rgba(200,169,110,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 20%, rgba(26,58,124,0.6) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 760px; }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(200,169,110,0.4);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1.05;
+    margin-bottom: 12px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 span { color: var(--accent); }
+
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: rgba(255,255,255,0.65);
+    font-weight: 300;
+    margin-bottom: 48px;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: rgba(255,255,255,0.35);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: fadeUp 1s 0.6s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  /* ── NAV ────────────────────────────────── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,31,74,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200,169,110,0.2);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+
+  .nav-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-brand span { color: var(--accent); }
+
+  .nav-links { display: flex; gap: 24px; }
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── SECTION ───────────────────────────── */
+  section { padding: 96px 24px; }
+
+  .container { max-width: 1160px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 580px;
+    margin-bottom: 64px;
+    font-weight: 300;
+  }
+
+  /* ── ABOUT ──────────────────────────────── */
+  #about { background: var(--white); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .skill-tag {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .skill-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── PROJECTS ───────────────────────────── */
+  #projects { background: var(--light); }
+
+  .projects-grid {
+    display: grid;
+    gap: 40px;
+  }
+
+  .project-card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 24px 60px rgba(11,31,74,0.1);
+  }
+
+  .project-card.reverse { direction: rtl; }
+  .project-card.reverse > * { direction: ltr; }
+
+  .project-image {
+    position: relative;
+    overflow: hidden;
+    background: var(--navy);
+    min-height: 340px;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+    transition: transform 0.6s ease;
+    opacity: 0.92;
+  }
+
+  .project-card:hover .project-image img {
+    transform: scale(1.04);
+  }
+
+  .project-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: rgba(11,31,74,0.85);
+    backdrop-filter: blur(8px);
+    color: var(--accent);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(200,169,110,0.3);
+  }
+
+  .project-info {
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .project-category {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+
+  /* Impact metrics */
+  .impact-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .impact-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: #f0f4ff;
+    border: 1px solid #dbe4ff;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 0.8rem;
+    color: var(--navy);
+    font-weight: 500;
+  }
+
+  .impact-chip.gold {
+    background: #fdf8ee;
+    border-color: rgba(200,169,110,0.4);
+    color: #7a5c1e;
+  }
+
+  .impact-chip svg { flex-shrink: 0; }
+
+  /* Charts breakdown */
+  .charts-section { margin-bottom: 28px; }
+
+  .charts-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .chart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .chart-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: #4b5563;
+    line-height: 1.4;
+  }
+
+  .chart-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tech-tag {
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ── FISCAL (multi-tab) ─────────────────── */
+  .fiscal-card {
+    background: var(--white);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .fiscal-header {
+    background: var(--navy);
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .fiscal-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--white);
+    margin-bottom: 10px;
+  }
+
+  .fiscal-header p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  .fiscal-metrics {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .fiscal-metric-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .fiscal-metric-lbl {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .fiscal-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-top: 1px solid var(--border);
+  }
+
+  .fiscal-tab {
+    padding: 32px;
+    border-right: 1px solid var(--border);
+  }
+
+  .fiscal-tab:last-child { border-right: none; }
+
+  .fiscal-tab-num {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .fiscal-tab-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .fiscal-tab-img {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .fiscal-tab p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  /* ── FOOTER ─────────────────────────────── */
+  footer {
+    background: var(--navy);
+    padding: 60px 24px;
+    text-align: center;
+  }
+
+  footer .footer-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  footer .footer-name span { color: var(--accent); }
+
+  footer p {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.9rem;
+    margin-bottom: 28px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.55);
+    font-size: 0.85rem;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 8px 20px;
+    border-radius: 100px;
+    transition: all 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: var(--accent);
+    border-color: rgba(200,169,110,0.5);
+  }
+
+  /* ── ANIMATIONS ─────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50%       { opacity: 0.8; transform: scaleY(1.2); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ─────────────────────────── */
+  @media (max-width: 900px) {
+    .project-card,
+    .project-card.reverse { grid-template-columns: 1fr; direction: ltr; }
+    .project-image { min-height: 220px; }
+    .about-grid { grid-template-columns: 1fr; gap: 40px; }
+    .fiscal-tabs { grid-template-columns: 1fr; }
+    .fiscal-tab { border-right: none; border-bottom: 1px solid var(--border); }
+    .fiscal-header { grid-template-columns: 1fr; }
+    .fiscal-metrics { text-align: left; flex-direction: row; flex-wrap: wrap; gap: 20px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">GM<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <span class="hero-eyebrow">Power BI · Data Analytics · Financial Reporting</span>
+    <h1>Gabriela<br><span>Machado</span></h1>
+    <p class="hero-subtitle">Senior Accountant & Financial Data Analyst<br>Turning complex financial data into clear, automated insights</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">5</span>
+        <span class="stat-label">Dashboards Built</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Subsidiaries Consolidated</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">$25M</span>
+        <span class="stat-label">Tax Data Automated</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">6h+</span>
+        <span class="stat-label">Saved Per Cycle</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p class="section-label">About</p>
+        <h2 class="section-title">Financial analyst who speaks both <em>numbers</em> and <em>data</em>.</h2>
+        <p>Venezuelan-trained accountant with IFRS expertise, an MBA from University Canada West, and hands-on experience building Power BI solutions that replaced hours of manual Excel work at a multinational corporation operating across Latin America.</p>
+        <p>My dashboards connected directly to SAP ERP — drop the export files, and the reports updated automatically. No manual data entry. No version control chaos. Just clean, real-time financial intelligence for controllers, CFOs, and regional management.</p>
+      </div>
+      <div>
+        <p class="section-label" style="margin-bottom:20px;">Tech Stack</p>
+        <div class="skills-grid">
+          <div class="skill-tag">Power BI</div>
+          <div class="skill-tag">DAX Measures</div>
+          <div class="skill-tag">Power Query (M)</div>
+          <div class="skill-tag">SAP ERP</div>
+          <div class="skill-tag">SAP BW</div>
+          <div class="skill-tag">Excel Advanced</div>
+          <div class="skill-tag">IFRS Reporting</div>
+          <div class="skill-tag">QuickBooks</div>
+          <div class="skill-tag">Multi-currency</div>
+          <div class="skill-tag">Financial Consolidation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <p class="section-label">Portfolio</p>
+    <h2 class="section-title">Selected Projects</h2>
+    <p class="section-desc">Real dashboards built for real business decisions — each one replacing a manual process and saving hours per reporting cycle.</p>
+
+    <div class="projects-grid">
+
+      <!-- PROJECT 1: CLOSING VIEW -->
+      <div class="project-card reveal">
+        <div class="project-image">
+          <img src="dash_closing.png" alt="Business Closing View Dashboard" loading="lazy">
+          <span class="project-badge">Financial Reporting</span>
+        </div>
+        <div class="project-info">
+          <p class="project-category">Monthly Close · Multi-Country</p>
+          <h3 class="project-title">Business Closing View</h3>
+          <p class="project-desc">Built from scratch for a newly launched multinational operating across 3 countries. Controllers simply dropped SAP export files into a folder — the dashboard refreshed automatically, delivering a complete P&L, Balance Sheet, EBITDA, and working capital snapshot in under 20 minutes.</p>
+          <div class="impact-row">
+            <div class="impact-chip gold">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Reduced close from 2h → 20 min
+            </div>
+            <div class="impact-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+              3 countries · Regional management
+            </div>
+          </div>
+          <div class="charts-section">
+            <p class="charts-label">What's inside</p>
+            <div class="chart-items">
+              <div class="chart-item"><div class="chart-dot"></div>P&L matrix with monthly vs. accumulated balance, gross & net margins</div>
+              <div class="chart-item"><div class="chart-dot"></div>Balance sheet summary — Assets, Liabilities, Equity treemap</div>
+              <div class="chart-item"><div class="chart-dot"></div>KPI cards: EBITDA, Cash, Trade AR, Related AP, Sales Volume</div>
+              <div class="chart-item"><div class="chart-dot"></div>Revenue vs. Costs vs. Net Income area chart across 12 months</div>
+              <div class="chart-item"><div class="chart-dot"></div>Country-level filters (slicers) for drill-down by subsidiary</div>
+            </div>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">SAP ERP</span>
+            <span class="tech-tag">Power Query</span>
+            <span class="tech-tag">DAX</span>
+            <span class="tech-tag">IFRS</span>
+            <span class="tech-tag">Multi-currency</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 2: PERFORMANCE DASHBOARD -->
+      <div class="project-card reverse reveal">
+        <div class="project-image">
+          <img src="dash_performance.png" alt="Performance Dashboard" loading="lazy">
+          <span class="project-badge">Sales Intelligence</span>
+        </div>
+        <div class="project-info">
+          <p class="project-category">Sales Performance · Strategic Reporting</p>
+          <h3 class="project-title">Performance Dashboard</h3>
+          <p class="project-desc">Replaced manual PowerPoint presentations and disconnected Excel files that management had to assemble by hand. This single interactive report delivered complete sales performance history — by month, region, person, and country — with actual vs. budget vs. prior year comparisons.</p>
+          <div class="impact-row">
+            <div class="impact-chip gold">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              6+ hours saved per reporting cycle
+            </div>
+            <div class="impact-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              General management audience
+            </div>
+          </div>
+          <div class="charts-section">
+            <p class="charts-label">What's inside</p>
+            <div class="chart-items">
+              <div class="chart-item"><div class="chart-dot"></div>Monthly sales trend: Actual vs. Budget vs. PY1 vs. PY2 bar chart</div>
+              <div class="chart-item"><div class="chart-dot"></div>Key figures summary table (Actual, Budget, Variance vs. PY1 &amp; PY2)</div>
+              <div class="chart-item"><div class="chart-dot"></div>Sales breakdown by person in charge and by region</div>
+              <div class="chart-item"><div class="chart-dot"></div>Geographic map showing performance by country</div>
+              <div class="chart-item"><div class="chart-dot"></div>Category, year, and business line slicers for full drill-down</div>
+            </div>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">Power Query</span>
+            <span class="tech-tag">DAX</span>
+            <span class="tech-tag">Geo Map Visual</span>
+            <span class="tech-tag">Time Intelligence</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 3: DEBT REPORT -->
+      <div class="project-card reveal">
+        <div class="project-image">
+          <img src="dash_debt.png" alt="Corporate Debt Report" loading="lazy">
+          <span class="project-badge">Treasury · FX</span>
+        </div>
+        <div class="project-info">
+          <p class="project-category">FX Consolidation · 50+ Subsidiaries</p>
+          <h3 class="project-title">Consolidated Corporate Debt Report</h3>
+          <p class="project-desc">A first-of-its-kind report that consolidated foreign currency positions across 50+ subsidiaries into a single view — rolling up into 3 business units (Foods, Beverages, PepsiCo) and then group level. Automated currency conversion and intercompany eliminations that previously required opening dozens of separate Excel files.</p>
+          <div class="impact-row">
+            <div class="impact-chip gold">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+              50+ companies → 1 consolidated view
+            </div>
+            <div class="impact-chip gold">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              6+ hours saved per cycle
+            </div>
+          </div>
+          <div class="charts-section">
+            <p class="charts-label">What's inside</p>
+            <div class="chart-items">
+              <div class="chart-item"><div class="chart-dot"></div>ME Position table: Assets &amp; Liabilities in multi-currency by entity</div>
+              <div class="chart-item"><div class="chart-dot"></div>Donut chart showing % debt distribution by company</div>
+              <div class="chart-item"><div class="chart-dot"></div>A/R and A/P related party entity bar charts</div>
+              <div class="chart-item"><div class="chart-dot"></div>Other financial assets detail with group/company drill-down</div>
+              <div class="chart-item"><div class="chart-dot"></div>"How much is owed?" simulation with real-time FX conversion</div>
+            </div>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">SAP ERP</span>
+            <span class="tech-tag">Multi-currency</span>
+            <span class="tech-tag">DAX</span>
+            <span class="tech-tag">Intercompany Eliminations</span>
+            <span class="tech-tag">Power Query</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROJECT 4: PIXAR MBA -->
+      <div class="project-card reverse reveal">
+        <div class="project-image">
+          <img src="dash_pixar.png" alt="Pixar Box Office Dashboard" loading="lazy">
+          <span class="project-badge">MBA · Business Analytics</span>
+        </div>
+        <div class="project-info">
+          <p class="project-category">Academic Project · MBA Business Analytics</p>
+          <h3 class="project-title">Pixar Box Office & Ratings Analysis</h3>
+          <p class="project-desc">Developed as part of the MBA Business Analytics program at University Canada West. The goal: identify which Pixar films to prioritize for marketing campaigns by cross-referencing box office performance, audience ratings, and award nominations. Demonstrates end-to-end analytics storytelling from raw data to actionable insight.</p>
+          <div class="impact-row">
+            <div class="impact-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              MBA · University Canada West
+            </div>
+            <div class="impact-chip">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              Rotten Tomatoes · IMDB data
+            </div>
+          </div>
+          <div class="charts-section">
+            <p class="charts-label">What's inside</p>
+            <div class="chart-items">
+              <div class="chart-item"><div class="chart-dot"></div>Top 10 highest and lowest grossing films — stacked bar by region (US-Canada, Other, Worldwide)</div>
+              <div class="chart-item"><div class="chart-dot"></div>Highest and lowest rated films on Rotten Tomatoes and IMDB — line charts</div>
+              <div class="chart-item"><div class="chart-dot"></div>Oscar nominations vs. wins bar chart per film</div>
+              <div class="chart-item"><div class="chart-dot"></div>Interactive film slicer for focused analysis</div>
+            </div>
+          </div>
+          <div class="tech-tags">
+            <span class="tech-tag">DAX</span>
+            <span class="tech-tag">Power Query</span>
+            <span class="tech-tag">Design / UX</span>
+            <span class="tech-tag">External Data</span>
+            <span class="tech-tag">Slicers</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /projects-grid -->
+
+    <!-- FISCAL REPORT - SPECIAL MULTI-TAB CARD -->
+    <div class="fiscal-card reveal" style="margin-top: 40px;">
+      <div class="fiscal-header">
+        <div>
+          <p class="section-label" style="margin-bottom:12px;">Tax Intelligence · Multinational</p>
+          <h3>Fiscal Report — Multinational Corporation</h3>
+          <p>Consolidated ~$25M USD in taxes across multiple companies, subsidiaries, and currencies — directly from SAP ERP exports. This was the first time leadership could see the full tax burden year-over-year in a single USD view. Three report tabs delivered to tax directors, CFOs, and external auditors in under 30 minutes per cycle.</p>
+        </div>
+        <div class="fiscal-metrics">
+          <div>
+            <div class="fiscal-metric-val">$25M</div>
+            <div class="fiscal-metric-lbl">Tax data automated</div>
+          </div>
+          <div>
+            <div class="fiscal-metric-val">6h+</div>
+            <div class="fiscal-metric-lbl">Saved per cycle</div>
+          </div>
+        </div>
+      </div>
+      <div class="fiscal-tabs">
+        <div class="fiscal-tab">
+          <p class="fiscal-tab-num">Tab 01</p>
+          <h4 class="fiscal-tab-title">Generic Company Fiscal Report</h4>
+          <img src="dash_fiscal1.png" alt="Fiscal Report Tab 1" class="fiscal-tab-img" loading="lazy">
+          <p>Year-over-year tax comparison (2022–23 vs 2023–24) by tax type and entity. KPI cards showing Revenues, Net Profit, EBITDA, and Total Taxes for each fiscal year. Includes % variance chart and tax burden composition breakdown.</p>
+        </div>
+        <div class="fiscal-tab">
+          <p class="fiscal-tab-num">Tab 02</p>
+          <h4 class="fiscal-tab-title">Fiscal Report: Multinational</h4>
+          <img src="dash_fiscal2.png" alt="Fiscal Report Tab 2" class="fiscal-tab-img" loading="lazy">
+          <p>Monthly tax tracking by type (A through G) with % over operating revenues. Subsidiary-level breakdown of tax burden composition. Cumulative year-to-date figures expressed in USD millions with tax category distribution.</p>
+        </div>
+        <div class="fiscal-tab">
+          <p class="fiscal-tab-num">Tab 03</p>
+          <h4 class="fiscal-tab-title">Company Group Tax Report</h4>
+          <img src="dash_fiscal3.png" alt="Fiscal Report Tab 3" class="fiscal-tab-img" loading="lazy">
+          <p>Group-level monthly tax report showing % tax on operating income by tax category and affiliate. Tax charge composition across all entities. Supports calendar-based filtering across fiscal years with primary tax authority breakdown.</p>
+        </div>
+      </div>
+      <div style="padding: 24px 32px; border-top: 1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="tech-tag">SAP ERP</span>
+        <span class="tech-tag">Multi-currency</span>
+        <span class="tech-tag">DAX</span>
+        <span class="tech-tag">Power Query</span>
+        <span class="tech-tag">Year-over-Year Analysis</span>
+        <span class="tech-tag">IFRS</span>
+        <span class="tech-tag">Tax Intelligence</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER / CONTACT -->
+<footer id="contact">
+  <p class="footer-name">Gabriela <span>Machado</span></p>
+  <p>Senior Accountant · Power BI Developer · Vancouver, BC</p>
+  <div class="footer-links">
+    <a href="mailto:your@email.com">Email</a>
+    <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+    <a href="Gabriela_Machado_General_SeniorAccountant.docx">Download CV</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
